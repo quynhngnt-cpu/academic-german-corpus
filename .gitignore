@@ -1,0 +1,10 @@
+.venv/
+__pycache__/
+*.py[cod]
+.DS_Store
+.env
+papers/
+texts/
+cleaned_texts/
+tokenized_texts/
+frequency_results/
