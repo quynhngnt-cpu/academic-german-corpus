@@ -7,6 +7,21 @@ papers_folder = Path("papers")
 cleaned_folder = Path("cleaned_texts")
 cleaned_folder.mkdir(exist_ok=True)
 
+def normalize_ligatures(text):
+    replacements = {
+        "\ufb00": "ff",
+        "\ufb01": "fi",
+        "\ufb02": "fl",
+        "\ufb03": "ffi",
+        "\ufb04": "ffl",
+        "\ufb05": "st",
+        "\ufb06": "st"
+    }
+
+    for old, new in replacements.items():
+        text = text.replace(old, new)
+
+    return text
 
 def normalize_margin_text(text):
     """Normalize changing numbers so repeated headers/footers can match."""
@@ -110,6 +125,8 @@ for pdf_path in pdf_files:
             page_texts.append("\n\n".join(kept_blocks))
 
     full_text = "\n\n".join(page_texts)
+    full_text = normalize_ligatures(full_text)
+    full_text = re.sub(r"[\x00-\x08\x0b\x0c\x0e-\x1f\x7f-\x9f]", "", full_text)
 
     # ---------------------------------------------------------
     # Repair words split across PDF lines

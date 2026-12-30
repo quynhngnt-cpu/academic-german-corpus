@@ -1,0 +1,10 @@
+analysis_type,category,frequency
+annotation_error,Capitalization,15
+annotation_error,Lemmatization,12
+annotation_error,POS tagging,7
+linguistic_phenomenon,Nominalized infinitives and related nouns,11
+linguistic_phenomenon,Nominalized adjectives and participles,9
+linguistic_phenomenon,Verbal inflection,4
+linguistic_phenomenon,Proper names,4
+linguistic_phenomenon,Nominal inflection,3
+linguistic_phenomenon,Adjective and adverb classification,3
